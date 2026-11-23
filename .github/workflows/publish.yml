@@ -1,0 +1,36 @@
+# Publishing with provenance.
+#
+# From 1 May 2026 n8n will not verify a community node that was published from
+# a developer machine: the npm package must carry a provenance statement, which
+# npm only issues for a build that ran in a public GitHub repository through
+# Actions. That is also why this package lives in its own public repository
+# rather than beside the service it talks to.
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # required for provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

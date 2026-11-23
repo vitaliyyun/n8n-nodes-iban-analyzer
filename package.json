@@ -1,0 +1,54 @@
+{
+  "name": "n8n-nodes-iban-analyzer",
+  "version": "0.1.0",
+  "description": "Resolve an IBAN to the bank behind it - name, BIC, city and country - from national bank registers.",
+  "keywords": [
+    "n8n-community-node-package",
+    "iban",
+    "bic",
+    "swift",
+    "bank",
+    "payments"
+  ],
+  "license": "MIT",
+  "homepage": "https://iban-analyzer.com",
+  "author": {
+    "name": "Arvital Soft d.o.o.",
+    "email": "support@iban-analyzer.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vitaliyyun/n8n-nodes-iban-analyzer.git"
+  },
+  "engines": {
+    "node": ">=20.15"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "n8n-node build",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lintfix": "n8n-node lint --fix"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/IbanAnalyzerApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/IbanAnalyzer/IbanAnalyzer.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^0.23.1",
+    "eslint": "^9.37.0",
+    "n8n-workflow": "*",
+    "typescript": "^5.5.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
