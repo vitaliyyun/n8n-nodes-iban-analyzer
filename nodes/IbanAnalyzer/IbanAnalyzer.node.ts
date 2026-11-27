@@ -15,7 +15,8 @@ export class IbanAnalyzer implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{ $parameter["operation"] + ": " + $parameter["resource"] }}',
-		description: 'Resolve an IBAN to the bank behind it, from national bank registers',
+		description:
+			'Resolve an IBAN to the bank behind it, or a BIC back to its bank, from national bank registers',
 		// An agent filling in a vendor record needs exactly this one call, and
 		// the answer is a short, flat object - which is the shape a tool result
 		// should be.
@@ -44,8 +45,9 @@ export class IbanAnalyzer implements INodeType {
 				type: 'options',
 				noDataExpression: true,
 				options: [
-					{ name: 'IBAN', value: 'iban' },
+					{ name: 'BIC', value: 'bic' },
 					{ name: 'Country', value: 'country' },
+					{ name: 'IBAN', value: 'iban' },
 				],
 				default: 'iban',
 			},
@@ -117,6 +119,44 @@ export class IbanAnalyzer implements INodeType {
 				placeholder: 'DE89370400440532013000',
 				description: 'The IBAN to look up. Spaces are fine.',
 				displayOptions: { show: { resource: ['iban'] } },
+			},
+
+			// ---- BIC --------------------------------------------------------
+			// The other direction. A remittance file or a supplier form often
+			// carries a BIC and no IBAN, and the question is still who holds it.
+			{
+				displayName: 'Operation',
+				name: 'operation',
+				type: 'options',
+				noDataExpression: true,
+				displayOptions: { show: { resource: ['bic'] } },
+				options: [
+					{
+						name: 'Get Bank',
+						value: 'getBank',
+						action: 'Get the bank holding a BIC',
+						description:
+							'Name the bank registered to a BIC, with its city, address and postcode',
+						routing: {
+							request: {
+								method: 'GET',
+								url: '=/bic/{{ $parameter["bic"] }}',
+							},
+						},
+					},
+				],
+				default: 'getBank',
+			},
+			{
+				displayName: 'BIC',
+				name: 'bic',
+				type: 'string',
+				required: true,
+				default: '',
+				placeholder: 'SPNODK22XXX',
+				description:
+					'A BIC/SWIFT code, 8 or 11 characters. The country is read from characters 5-6, so none is asked for.',
+				displayOptions: { show: { resource: ['bic'] } },
 			},
 
 			// ---- Country ----------------------------------------------------

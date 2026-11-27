@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-iban-analyzer",
   "version": "0.1.0",
-  "description": "Resolve an IBAN to the bank behind it - name, BIC, city and country - from national bank registers.",
+  "description": "Resolve an IBAN to the bank behind it, or a BIC back to its bank - name, BIC, city and country - from national bank registers.",
   "keywords": [
     "n8n-community-node-package",
     "iban",
@@ -31,7 +31,8 @@
     "lintfix": "n8n-node lint --fix"
   },
   "files": [
-    "dist"
+    "dist",
+    "index.js"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,

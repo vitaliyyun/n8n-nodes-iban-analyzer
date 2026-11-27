@@ -1,7 +1,7 @@
 # n8n-nodes-iban-analyzer
 
-Resolve an IBAN to the bank behind it — name, BIC, city and country — inside an
-n8n workflow.
+Resolve an IBAN to the bank behind it — name, BIC, city and country — inside
+an n8n workflow, or go the other way and resolve a BIC back to its bank.
 
 The data comes from the register each country's central bank publishes
 (Deutsche Bundesbank, Banque de France, and so on), not from guessing at the
@@ -27,6 +27,12 @@ and install `n8n-nodes-iban-analyzer`.
   the IBAN itself is structurally valid.
 - **Validate** — structure, length and the 97-mod-10 check digit, with a
   breakdown of which part failed. Does not look up the bank.
+
+**BIC**
+
+- **Get Bank** — the reverse of Analyze: the bank registered to a BIC, with its
+  city, address and postcode. The country is read from characters 5-6 of the
+  code, so none is asked for. One BIC per call.
 
 **Country**
 
