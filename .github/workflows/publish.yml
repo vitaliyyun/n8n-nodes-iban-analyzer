@@ -24,10 +24,19 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          # n8n-workflow pulls in @n8n/expression-runtime, which pulls in
+          # isolated-vm, a native module whose sources need a newer V8 than
+          # Node 20 ships: on 20 it fails to compile with "v8::SourceLocation
+          # does not name a type" and takes the whole publish with it.
+          node-version: '22'
           registry-url: 'https://registry.npmjs.org'
 
-      - run: npm ci
+      # --ignore-scripts because nothing here needs that native module built.
+      # n8n-workflow is a peer dependency supplied by n8n at run time; we want
+      # its type declarations so tsc can check against them, and nothing more.
+      # Compiling a V8 binding to publish a package with zero runtime
+      # dependencies is a failure mode with no upside.
+      - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run build
 
